@@ -14,95 +14,64 @@ import com.shopping.service.CategoryService;
 import com.shopping.utils.DBUtil;
 
 @Service
-public class CategoryServiceImpl implements CategoryService{
+public class CategoryServiceImpl implements CategoryService {
+    private final Connection connection;
 
-	static List<Category> categoryList = new ArrayList<>();
-	
-	Connection connection;
-	
-	public CategoryServiceImpl() throws ClassNotFoundException {
-		connection = DBUtil.getConnection();
-		System.out.println("Connection-----------"+connection);
-	}
-	@Override
-	public List<Category> viewAllCategorys() {
-		// TODO Auto-generated method stub
-		categoryList.clear();
-		String getCategoryQuery = "SELECT * FROM CATEGORY";
-		
-		try {
-			PreparedStatement stmt = connection.prepareStatement(getCategoryQuery);
-			ResultSet rs = stmt.executeQuery();
-			while(rs.next()) {
-				Category category = new Category();
-				category.setCategoryId(rs.getInt(1));
-				category.setCategoryName(rs.getString(2));
-				category.setCategoryImageUrl(rs.getString(3));
-				
-				categoryList.add(category);
-			}
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-		return categoryList;
-	}
+    public CategoryServiceImpl() throws ClassNotFoundException {
+        connection = DBUtil.getConnection();
+    }
 
-	@Override
-	public void addCategory(Category category) {
-		// TODO Auto-generated method stub
-		int categoryid = category.getCategoryId();
-		String categoryname = category.getCategoryName();
-		String categoryimageurl = category.getCategoryImageUrl();
-		
-		String insertQuery="INSERT INTO CATEGORY VALUES("+categoryid+",'"+categoryname+"','"+categoryimageurl+"');";
-		
-		try {
-			PreparedStatement stmt = connection.prepareStatement(insertQuery);
-			stmt.executeUpdate();
-			System.out.println("Category added successfully");
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-	}
+    @Override
+    public List<Category> viewAllCategorys() {
+        List<Category> categories = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement("SELECT * FROM CATEGORY");
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                Category category = new Category();
+                category.setCategoryId(results.getInt(1));
+                category.setCategoryName(results.getString(2));
+                category.setCategoryImageUrl(results.getString(3));
+                categories.add(category);
+            }
+            return categories;
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Unable to load categories.", exception);
+        }
+    }
 
-	@Override
-	public void updateCategory(Category category) {
-		// TODO Auto-generated method stub
-		
-		int categoryid = category.getCategoryId();
-		String categoryname = category.getCategoryName();
-		String categoryimageurl = category.getCategoryImageUrl();
-		
-		String updateQuery="UPDATE PRODUCT SET categoryname='"+categoryname+"',categoryimageurl='"+categoryimageurl+"' WHERE categoryid="+categoryid+";";
-		
-		try {
-			PreparedStatement stmt = connection.prepareStatement(updateQuery);
-			stmt.executeUpdate();
-			System.out.println("Category info updated successfully");
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
-	
-	@Override
-	public void deleteCategory(int id) {
-		// TODO Auto-generated method stub
-		String deleteQuery = "DELETE FROM category WHERE categoryid = "+id+";";
-		try {
-			PreparedStatement stmt = connection.prepareStatement(deleteQuery);
-			stmt.executeUpdate();
-			System.out.println("Category info deleted successfully");
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-	}
-	
+    @Override
+    public void addCategory(Category category) {
+        String sql = "INSERT INTO CATEGORY VALUES(?,?,?)";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, category.getCategoryId());
+            statement.setString(2, category.getCategoryName());
+            statement.setString(3, category.getCategoryImageUrl());
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Unable to add category.", exception);
+        }
+    }
 
+    @Override
+    public void updateCategory(Category category) {
+        String sql = "UPDATE CATEGORY SET categoryname=?,categoryimageurl=? WHERE categoryid=?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, category.getCategoryName());
+            statement.setString(2, category.getCategoryImageUrl());
+            statement.setInt(3, category.getCategoryId());
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Unable to update category.", exception);
+        }
+    }
+
+    @Override
+    public void deleteCategory(int id) {
+        try (PreparedStatement statement = connection.prepareStatement("DELETE FROM category WHERE categoryid=?")) {
+            statement.setInt(1, id);
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Unable to delete category.", exception);
+        }
+    }
 }
