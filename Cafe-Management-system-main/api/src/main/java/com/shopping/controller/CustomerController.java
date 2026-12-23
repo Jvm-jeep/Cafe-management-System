@@ -16,44 +16,35 @@ import org.springframework.web.bind.annotation.RestController;
 import com.shopping.model.Customer;
 import com.shopping.service.CustomerService;
 
-@CrossOrigin("*")
+@CrossOrigin(origins = "${app.cors.allowed-origins:http://localhost:4200}")
 @RestController
 public class CustomerController {
-	
-	@Autowired
-	private CustomerService customerService;
-	
-	@GetMapping(value="/customer")
-	public List<Customer> getCustomer(){
-		
-		return customerService.viewAllCustomers();
-	}
-	
-	@PostMapping(value="/addcustomer")
-	public void addCustomer(@RequestBody Customer customer) {
-		
-		customerService.addCustomer(customer);
-	}
-	
-	@PutMapping(value="/updatecustomer")
-	public void updateCustomer(@RequestBody Customer customer) {
-		
-		customerService.updateCustomer(customer);
-	}
-	
-	@RequestMapping(method = RequestMethod.DELETE, value="/deletecustomer/{id}")
-	public void deleteCustomer(@PathVariable int id) {
-		
-		customerService.deleteCustomer(id);
-	}
-	
-	@GetMapping("customers/{username}/{password}")
-	public int CustomerLogin(@PathVariable("username") String username1,@PathVariable("password") String password1) {
-		int flag=customerService.loginValidation(username1, password1);
-		if(flag==0) {
-			return 0;
-		}
-		return flag;
-	}
-	
+    @Autowired
+    private CustomerService customerService;
+
+    @GetMapping(value = "/customer")
+    public List<Customer> getCustomer() {
+        return customerService.viewAllCustomers();
+    }
+
+    @PostMapping(value = "/addcustomer")
+    public void addCustomer(@RequestBody Customer customer) {
+        customerService.addCustomer(customer);
+    }
+
+    @PutMapping(value = "/updatecustomer")
+    public void updateCustomer(@RequestBody Customer customer) {
+        customerService.updateCustomer(customer);
+    }
+
+    @RequestMapping(method = RequestMethod.DELETE, value = "/deletecustomer/{id}")
+    public void deleteCustomer(@PathVariable int id) {
+        customerService.deleteCustomer(id);
+    }
+
+    // Credentials are sent in the request body, never in a URL path or query string.
+    @PostMapping("/customers/login")
+    public boolean customerLogin(@RequestBody Customer credentials) {
+        return customerService.loginValidation(credentials.getUsername(), credentials.getPassword()) == 1;
+    }
 }
