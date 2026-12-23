@@ -8,29 +8,30 @@ import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
 import { UpdateCustomerComponent } from './update-customer/update-customer.component';
 import { UpdateProductComponent } from './update-product/update-product.component';
-
 import { UserComponent } from './user/user.component';
 import { OrderComponent } from './order/order.component';
-// import { ViewComponent } from './view/view.component';
 
 const routes: Routes = [
-  {path: "", component: LoginComponent},
-  {path: "home", component: HomeComponent},
-  {path: "register", component: CreateCustomerComponent},
-  {path: "updatecustomer", component: UpdateCustomerComponent},
-  {path: "user", component: UserComponent},
-  {path: "login", component: LoginComponent},
-  {path: "addproduct", component:CreateProductComponent },
-  {path: "display", component:DisplayComponent },
-  {path: "contents", component:ContentComponent },
-   {path: "updateproduct", component: UpdateProductComponent },
-   {path: "order", component: OrderComponent },
-
+  { path: '', component: LoginComponent },
+  { path: 'home', component: HomeComponent },
+  { path: 'register', component: CreateCustomerComponent },
+  { path: 'updatecustomer', component: UpdateCustomerComponent },
+  { path: 'user', component: UserComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'addproduct', component: CreateProductComponent },
+  { path: 'display', component: DisplayComponent },
+  { path: 'contents', component: ContentComponent },
+  { path: 'updateproduct', component: UpdateProductComponent },
+  { path: 'order', component: OrderComponent },
 ];
 
-
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  imports: [
+    RouterModule.forRoot(routes, {
+      anchorScrolling: 'enabled',
+      scrollPositionRestoration: 'enabled',
+    }),
+  ],
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
