@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.shopping.model.Customer;
 import com.shopping.service.CustomerService;
 
-@CrossOrigin(origins = "${app.cors.allowed-origins:http://localhost:4200}")
+@CrossOrigin(origins = "${app.cors.allowed-origin:http://localhost:4200}")
 @RestController
 public class CustomerController {
     @Autowired
