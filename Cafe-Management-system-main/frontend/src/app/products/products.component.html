@@ -1,115 +1,15 @@
-<body><br><br><br><br>
-  <div id="text"><h4><b>HANDCRAFTED CURATION</b></h4></div>
-        <div class="row">
-          <div class="card" style="width: 13rem;">
-            <img src="../../assets/7.jpg" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Bestseller</h5>
-            </div>
-          </div>
-  
-          <div class="card" style="width: 13rem;">
-            <img src="../../assets/1.jpg" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Drinks</h5>
-            </div>
-          </div>
-  
-          <div class="card" style="width: 13rem;">
-            <img src="../../assets/2.jpg" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Food</h5>
-            </div>
-          </div>
-          <div class="card" style="width: 13rem;">
-            <img src="../../assets/3.jpg" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Merchandise</h5>
-            </div>
-          </div>
-  
-          <div class="card" style="width: 13rem;">
-            <img src="../../assets/13.png" class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Coffee at home</h5>
-            </div>
-          </div>
-  
-        </div>
-  
-  <br><br><br><br>
-  <div id="text"><h4><b>PRODUCTS</b></h4></div>
-  <div class="row">
-    <div class="card" style="width: 17rem;" *ngFor="let data of product | async" >
-      <img src="{{data.imageUrl}}" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">{{data.productName}}</h5>
-        <p>Product Price:&#8377; {{data.productPrice}}</p>
-        <p class="card-text">{{data.productDescription}}</p>
-        <a routerLink="/order" class="btn">Order Now</a>
-        <br><br><br>
-      </div>
-      
-    </div>
-  
-  </div>
-  
-  <br><br><br>
-  <br><br><br></body>
-  
-    <footer>
-      <div class="footer">
-        <div class="contain">
-        <div class="col">
-          <h2>Company</h2>
-          <ul>
-            <li>About us</li>
-            <li> Our Mission</li>
-            
-          </ul>
-        </div>
-        <div class="col">
-          <h2>Products</h2>
-          <ul>
-            <li>Drinks</li>
-            <li>Food</li>
-            <li>Merchandise</li>
-          </ul>
-        </div>
-        <div class="col">
-          <h2>Services</h2>
-          <ul>
-            <li>Delivery</li>
-            <li>Customer Service</li>
-            <li>Season's Gifting</li>
-          </ul>
-        </div>
-        <div class="col">
-          <h2>Resources</h2>
-          <ul>
-            <li>Webmail</li>
-            <li>Web templates</li>
-            <li>Email templates</li>
-          </ul>
-        </div>
-        <div class="col">
-          <h2>Contact</h2>
-          <ul>
-            <li>+91 9051 XXXXXX</li>
-            <li>033 2464 XXXX</li>
-            <li>beanncoffee@gmail.com</li>
-          </ul>
-        </div>
-        <div class="col address">
-          <h2>Address </h2>
-          <ul>
-            <li>Mangalore</li>
-        </ul>
-        </div>
-      <div class="clearfix"></div>
-      </div>
-      </div>
-      </footer>
-      
-  
-  
+<main class="storefront">
+<section class="intro"><p class="eyebrow">GOOD COFFEE. GOOD COMPANY.</p><h1>Your little corner<br><em>of comfort.</em></h1><p class="intro-copy">Thoughtfully made coffee, fresh bites and everyday favourites. Find something you'll love.</p><a class="intro-link" href="#catalog">Explore the menu <span aria-hidden="true">↓</span></a></section>
+<section class="collections" aria-labelledby="collections-title"><div class="section-heading"><div><p class="eyebrow">MADE FOR YOUR MOMENT</p><h2 id="collections-title">Find your favourite</h2></div><p>Little treats, lovely rituals.</p></div>
+<div class="collection-grid">
+<article class="collection-card"><img src="assets/7.jpg" alt="A selection of popular cafe favourites" /><div><span>01</span><h3>Bestsellers</h3><p>The crowd favourites</p></div></article>
+<article class="collection-card"><img src="assets/1.jpg" alt="Freshly prepared cafe drinks" /><div><span>02</span><h3>Drinks</h3><p>Pour a little happiness</p></div></article>
+<article class="collection-card"><img src="assets/2.jpg" alt="Fresh cafe food" /><div><span>03</span><h3>Food</h3><p>A bite worth slowing down for</p></div></article>
+<article class="collection-card"><img src="assets/3.jpg" alt="Cafe merchandise" /><div><span>04</span><h3>Merchandise</h3><p>Take the feeling home</p></div></article>
+<article class="collection-card"><img src="assets/13.png" alt="Coffee products for home brewing" /><div><span>05</span><h3>Coffee at home</h3><p>Your daily ritual, anywhere</p></div></article>
+</div></section>
+<section class="catalog" id="catalog" aria-labelledby="catalog-title"><div class="section-heading"><div><p class="eyebrow">THE GOOD STUFF</p><h2 id="catalog-title">Made to make your day</h2></div><p>Browse the current collection.</p></div>
+<ng-container *ngIf="product | async as products"><div class="product-grid" *ngIf="products.length; else emptyCatalog"><article class="product-card" *ngFor="let data of products"><div class="product-image"><img [src]="data.imageUrl" [alt]="data.productName" loading="lazy" /></div><div class="product-info"><h3>{{ data.productName }}</h3><p class="product-description">{{ data.productDescription }}</p><div class="product-bottom"><strong>₹{{ data.productPrice }}</strong><a routerLink="/order" class="order-link">Order now <span aria-hidden="true">↗</span></a></div></div></article></div></ng-container>
+<ng-template #emptyCatalog><div class="empty-state"><span aria-hidden="true">☕</span><h3>Something lovely is brewing.</h3><p>There are no products to show right now. Please check back soon.</p></div></ng-template></section>
+<footer class="site-footer"><div class="footer-main"><div><a class="footer-brand" routerLink="/home">Bean & Bloom</a><p>Slow moments. Fresh coffee.<br>Always a seat for you.</p></div><div><h3>Explore</h3><a routerLink="/home">Home</a><a routerLink="/home" fragment="catalog">Menu</a></div><div><h3>Account</h3><a routerLink="/login">Sign in</a><a routerLink="/register">Create account</a></div><div><h3>For the team</h3><a routerLink="/display">Admin dashboard</a><a routerLink="/addproduct">Add a product</a></div></div><div class="footer-bottom"><span>© {{ currentYear }} Bean & Bloom</span><span>Made for coffee moments.</span></div></footer>
+</main>
