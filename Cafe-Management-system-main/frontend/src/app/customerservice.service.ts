@@ -1,30 +1,25 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CustomerserviceService {
+  private readonly apiUrl = environment.apiUrl;
 
-  private loginUrl = "http://localhost:8080/customers/";
-  private addCustomerUrl = "http://localhost:8080/addcustomer";
-  private updateCustomerUrl = "http://localhost:8080/updatecustomer";
+  constructor(private http: HttpClient) {}
 
-  constructor(private http: HttpClient) { }
-  
-  getCustomerDetails(username, password)
-  {
-    return this.http.get(this.loginUrl+username+"/"+password);
+  getCustomerDetails(username: string, password: string): Observable<boolean> {
+    return this.http.post<boolean>(`${this.apiUrl}/customers/login`, { username, password });
   }
 
-  addCustomer(addcustomer: Object):Observable<Object>{
-    return this.http.post(`${this.addCustomerUrl}`,addcustomer);
+  addCustomer(addcustomer: Object): Observable<Object> {
+    return this.http.post(`${this.apiUrl}/addcustomer`, addcustomer);
   }
 
-  updateCustomer(updatecustomer: Object):Observable<Object>{
-    return this.http.put(`${this.updateCustomerUrl}`,updatecustomer);
+  updateCustomer(updatecustomer: Object): Observable<Object> {
+    return this.http.put(`${this.apiUrl}/updatecustomer`, updatecustomer);
   }
-
-  
 }
