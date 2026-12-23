@@ -9,6 +9,7 @@ import { Product } from './product';
   styleUrls: ['./products.component.css']
 })
 export class ProductsComponent implements OnInit {
+  readonly currentYear = new Date().getFullYear();
   [x: string]: any;
   product:Observable<Product[]>
 
