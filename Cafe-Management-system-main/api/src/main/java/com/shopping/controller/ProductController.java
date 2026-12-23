@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.shopping.model.Product;
 import com.shopping.service.ProductService;
 
-@CrossOrigin("*")
+@CrossOrigin(origins = "${app.cors.allowed-origin:http://localhost:4200}")
 @RestController
 public class ProductController {
 

@@ -1,33 +1,29 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  private addProductUrl = "http://localhost:8080/addproduct";
-  private updateProductUrl = "http://localhost:8080/updateproduct";
-  constructor(private http: HttpClient) { }
+  private readonly apiUrl = environment.apiUrl;
+
+  constructor(private http: HttpClient) {}
 
   getProducts(): Observable<any> {
-     return this.http.get(`http://localhost:8080/product`)
-  }
-  addProduct(addproduct: Object):Observable<Object>{
-    return this.http.post(`${this.addProductUrl}`,addproduct);
+    return this.http.get(`${this.apiUrl}/product`);
   }
 
-
-
-  updateProduct(updateproduct: Object):Observable<Object>{
-    return this.http.put(`${this.updateProductUrl}`,updateproduct);
+  addProduct(addproduct: Object): Observable<Object> {
+    return this.http.post(`${this.apiUrl}/addproduct`, addproduct);
   }
 
-
-  deleteProduct(id:any): Observable<any> {
-    return this.http.delete(`http://localhost:8080/deleteproduct/`+id);
-
+  updateProduct(updateproduct: Object): Observable<Object> {
+    return this.http.put(`${this.apiUrl}/updateproduct`, updateproduct);
   }
 
-
+  deleteProduct(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/deleteproduct/${id}`);
+  }
 }

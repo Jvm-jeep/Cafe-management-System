@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.shopping.model.Cartitem;
 import com.shopping.service.CartitemService;
 
-@CrossOrigin("*")
+@CrossOrigin(origins = "${app.cors.allowed-origin:http://localhost:4200}")
 @RestController
 public class CartitemController {
 

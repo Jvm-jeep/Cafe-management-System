@@ -14,109 +14,74 @@ import com.shopping.service.ProductService;
 import com.shopping.utils.DBUtil;
 
 @Service
-public class ProductServiceImpl implements ProductService{
-	
-	static List<Product> productList = new ArrayList<>();
-	
-	Connection connection;
-	
-	public ProductServiceImpl() throws ClassNotFoundException {
-		connection = DBUtil.getConnection();
-		System.out.println("Connection-----------"+connection);
-	}
+public class ProductServiceImpl implements ProductService {
+    private final Connection connection;
 
+    public ProductServiceImpl() throws ClassNotFoundException {
+        connection = DBUtil.getConnection();
+    }
 
-	@Override
-	public List<Product> viewAllProducts() {
-		// TODO Auto-generated method stub
-		productList.clear();
-		String getProductQuery = "SELECT * FROM PRODUCT";
-		
-		try {
-			PreparedStatement stmt = connection.prepareStatement(getProductQuery);
-			ResultSet rs = stmt.executeQuery();
-			while(rs.next()) {
-				Product prod = new Product();
-				prod.setProductId(rs.getInt(1));
-				prod.setProductName(rs.getString(2));
-				prod.setProductPrice(rs.getInt(3));
-				prod.setProductDescription(rs.getString(4));
-				prod.setImageUrl(rs.getString(5));
-				prod.setCategoryId(rs.getInt(6));
-				
-				productList.add(prod);
-			}
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-		return productList;
-	}
+    @Override
+    public List<Product> viewAllProducts() {
+        List<Product> products = new ArrayList<>();
+        String sql = "SELECT * FROM PRODUCT";
+        try (PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                Product product = new Product();
+                product.setProductId(results.getInt(1));
+                product.setProductName(results.getString(2));
+                product.setProductPrice(results.getInt(3));
+                product.setProductDescription(results.getString(4));
+                product.setImageUrl(results.getString(5));
+                product.setCategoryId(results.getInt(6));
+                products.add(product);
+            }
+            return products;
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Unable to load products.", exception);
+        }
+    }
 
-	@Override
-	public void addProduct(Product product) {
-		// TODO Auto-generated method stub
-		int productid = product.getProductId();
-		String productname = product.getProductName();
-		int productprice = product.getProductPrice();
-		String productdescription = product.getProductDescription();
-		String imageurl = product.getImageUrl();
-		int categoryid = product.getCategoryId();
-		
-		String insertQuery="INSERT INTO PRODUCT VALUES("+productid+",'"+productname+"','"+productprice+"','"+productdescription+"','"+imageurl+"','"+categoryid+"');";
-		
-		try {
-			PreparedStatement stmt = connection.prepareStatement(insertQuery);
-			stmt.executeUpdate();
-			System.out.println("Product added successfully");
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-	}
+    @Override
+    public void addProduct(Product product) {
+        String sql = "INSERT INTO PRODUCT VALUES(?,?,?,?,?,?)";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, product.getProductId());
+            statement.setString(2, product.getProductName());
+            statement.setInt(3, product.getProductPrice());
+            statement.setString(4, product.getProductDescription());
+            statement.setString(5, product.getImageUrl());
+            statement.setInt(6, product.getCategoryId());
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Unable to add product.", exception);
+        }
+    }
 
-	@Override
-	public void updateProduct(Product product) {
-		// TODO Auto-generated method stub
-		int productid = product.getProductId();
-		String productname = product.getProductName();
-		int productprice = product.getProductPrice();
-		String productdescription = product.getProductDescription();
-		String imageurl = product.getImageUrl();
-		int categoryid = product.getCategoryId();;
-		
-		String updateQuery="UPDATE PRODUCT SET productname='"+productname+"',productprice='"+productprice+"',productdescription='"+productdescription+"',imageurl='"+imageurl+"',categoryid='"+categoryid+"' WHERE productid="+productid+";";
-		
-		try {
-			PreparedStatement stmt = connection.prepareStatement(updateQuery);
-			stmt.executeUpdate();
-			System.out.println("Product info updated successfully");
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-	}
+    @Override
+    public void updateProduct(Product product) {
+        String sql = "UPDATE PRODUCT SET productname=?,productprice=?,productdescription=?,imageurl=?,categoryid=? WHERE productid=?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, product.getProductName());
+            statement.setInt(2, product.getProductPrice());
+            statement.setString(3, product.getProductDescription());
+            statement.setString(4, product.getImageUrl());
+            statement.setInt(5, product.getCategoryId());
+            statement.setInt(6, product.getProductId());
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Unable to update product.", exception);
+        }
+    }
 
-
-	@Override
-	public void deleteProduct(int id) {
-		// TODO Auto-generated method stub
-		String deleteQuery = "DELETE FROM product WHERE productid = "+id+";";
-		try {
-			PreparedStatement stmt = connection.prepareStatement(deleteQuery);
-			stmt.executeUpdate();
-			System.out.println("Product info deleted successfully");
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-		
-	}
-	
-	
-
+    @Override
+    public void deleteProduct(int id) {
+        try (PreparedStatement statement = connection.prepareStatement("DELETE FROM product WHERE productid=?")) {
+            statement.setInt(1, id);
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Unable to delete product.", exception);
+        }
+    }
 }
