@@ -20,7 +20,7 @@ Create a local MySQL database and configure the environment variables from `api/
 - `DB_URL`
 - `DB_USERNAME`
 - `DB_PASSWORD`
-- `CORS_ORIGINS` (defaults to `http://localhost:4200`)
+- `CORS_ORIGIN` (defaults to `http://localhost:4200`)
 - `DDL_AUTO` (defaults to `validate`)
 
 The repository does not yet include a verified schema migration. The existing JDBC services expect the legacy CUSTOMER, PRODUCT, CATEGORY, CART and ITEM table/column contract. Use a disposable local database until that schema has been recovered and reviewed.
